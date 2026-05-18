@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
@@ -32,12 +33,11 @@ import java.util.stream.Collectors;
 /**
  * 数据库初始化器
  * 应用启动时自动执行：
- * 1. 创建数据目录
- * 2. 执行建表脚本
- * 3. 初始化管理员账户
+
+ * 初始化管理员账户
  */
 @Component
-@Order(1)
+@Order(-1)
 public class DatabaseInitializer implements CommandLineRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DatabaseInitializer.class);
@@ -68,68 +68,10 @@ public class DatabaseInitializer implements CommandLineRunner {
     public void run(String... args) throws Exception {
         log.info("开始数据库初始化...");
 
-        // 1. 创建数据目录
-        createDataDirectories();
-
-        // 2. 执行建表脚本
-        executeSchemaScript();
-
-        // 3. 初始化管理员账户
+        // 初始化管理员账户
         initAdminAccount();
 
         log.info("数据库初始化完成");
-    }
-
-    /**
-     * 创建数据目录
-     */
-    private void createDataDirectories() {
-        String dataDir = appConfig.getDataDir();
-        File dir = new File(dataDir);
-        if (!dir.exists() && dir.mkdirs()) {
-            log.info("数据目录已创建: {}", dataDir);
-        }
-
-        // 创建子目录
-        String[] subDirs = {"recordings", "snapshots", "logs"};
-        for (String subDir : subDirs) {
-            File subDirFile = new File(dataDir, subDir);
-            if (!subDirFile.exists() && subDirFile.mkdirs()) {
-                log.info("子目录已创建: {}", subDirFile.getAbsolutePath());
-            }
-        }
-    }
-
-    /**
-     * 执行建表脚本
-     */
-    private void executeSchemaScript() throws Exception {
-        log.info("执行建表脚本...");
-
-        ClassPathResource resource = new ClassPathResource("sql/schema.sql");
-        if (!resource.exists()) {
-            log.warn("建表脚本不存在: {}", "sql/schema.sql");
-            return;
-        }
-
-        try (Connection conn = dataSource.getConnection();
-             Statement stmt = conn.createStatement();
-             BufferedReader reader = new BufferedReader(
-                     new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8))) {
-
-            String script = reader.lines().collect(Collectors.joining("\n"));
-
-            // 分割 SQL 语句（按分号）
-            String[] statements = script.split(";");
-            for (String statement : statements) {
-                statement = statement.trim();
-                if (!statement.isEmpty()) {
-                    stmt.execute(statement);
-                }
-            }
-
-            log.info("建表脚本执行完成");
-        }
     }
 
     /**

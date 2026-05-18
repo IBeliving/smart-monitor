@@ -133,6 +133,7 @@
     </dependencies>
     <!-- ==================== 构建配置 ==================== -->
     <build>
+        <finalName>smart-monitor</finalName>
         <plugins>
             <!-- Spring Boot 插件 -->
             <plugin>

@@ -1,7 +1,6 @@
 package com.smartmonitor.util;
 
 import com.smartmonitor.yolo.FaceCompareService;
-import jakarta.annotation.Resource;
 import javafx.scene.image.PixelFormat;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;

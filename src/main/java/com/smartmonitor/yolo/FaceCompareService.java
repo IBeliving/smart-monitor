@@ -8,7 +8,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.bytedeco.opencv.global.opencv_core.addWeighted;
@@ -37,16 +45,66 @@ public class FaceCompareService implements AutoCloseable {
     /** 对齐后的人脸统一尺寸 */
     private static final int ALIGNED_FACE_SIZE = 128;
 
+    /** 记录临时文件，用于关闭时清理 */
+    private final List<Path> tempFiles = new ArrayList<>();
+
     public FaceCompareService() throws IOException {
         // 1. 获取资源文件的绝对路径（兼容开发环境 + jar 包）
-        String yoloModelRealPath = new ClassPathResource(YOLO_MODEL_PATH).getFile().getAbsolutePath();
-        String featureModelRealPath = new ClassPathResource(FEATURE_MODEL_PATH).getFile().getAbsolutePath();
+        // 从 JAR 内提取模型到临时目录
+        String yoloModelRealPath = extractModelToTemp(YOLO_MODEL_PATH);
+        String featureModelRealPath = extractModelToTemp(FEATURE_MODEL_PATH);
 
         // 2. 初始化模型
         this.detector = new FaceDetector(yoloModelRealPath);
         this.extractor = new FaceFeatureExtractor(featureModelRealPath);
 
         logger.info("人脸识别服务初始化成功，模型已加载");
+    }
+
+    /**
+     * 将 ClassPath 内的模型文件提取到系统临时目录
+     * 兼容：开发环境 / 普通 jar / Spring Boot nested jar
+     *
+     * @param resourcePath classpath 相对路径
+     * @return 提取后的绝对路径字符串
+     */
+    private String extractModelToTemp(String resourcePath) throws IOException {
+        ClassPathResource resource = new ClassPathResource(resourcePath);
+
+        if (!resource.exists()) {
+            throw new FileNotFoundException("模型文件不存在: " + resourcePath);
+        }
+
+        // 取文件名作为临时文件名前缀/后缀
+        String fileName = Paths.get(resourcePath).getFileName().toString();
+        // 例: yolov8n-face-lindevs.onnx -> prefix=yolov8n-face-lindevs  suffix=.onnx
+        int dotIndex = fileName.lastIndexOf('.');
+        String prefix = dotIndex > 0 ? fileName.substring(0, dotIndex) : fileName;
+        String suffix = dotIndex > 0 ? fileName.substring(dotIndex) : ".tmp";
+
+        // 先尝试直接获取文件（开发环境 / 非嵌套 jar）
+        try {
+            File file = resource.getFile();
+            logger.info("模型文件直接加载: {}", file.getAbsolutePath());
+            return file.getAbsolutePath();
+        } catch (FileNotFoundException | IllegalStateException e) {
+            // JAR 包内，需要提取到临时文件
+            logger.info("检测到 JAR 环境，提取模型文件到临时目录: {}", fileName);
+        }
+
+        // 创建临时文件
+        Path tempFile = Files.createTempFile(prefix + "-", suffix);
+        tempFiles.add(tempFile); // 记录，供关闭时清理
+
+        // 流式复制（支持任意大小模型）
+        try (InputStream in = resource.getInputStream()) {
+            Files.copy(in, tempFile, StandardCopyOption.REPLACE_EXISTING);
+        }
+
+        long sizeMB = Files.size(tempFile) / 1024 / 1024;
+        logger.info("模型已提取到临时文件: {} ({}MB)", tempFile.toAbsolutePath(), sizeMB);
+
+        return tempFile.toAbsolutePath().toString();
     }
 
     /**
@@ -306,5 +364,15 @@ public class FaceCompareService implements AutoCloseable {
     public void close() throws Exception {
         if (detector != null) detector.close();
         if (extractor != null) extractor.close();
+
+        // 清理临时模型文件
+        for (Path tempFile : tempFiles) {
+            try {
+                Files.deleteIfExists(tempFile);
+                logger.info("临时模型文件已清理: {}", tempFile);
+            } catch (IOException e) {
+                logger.warn("临时模型文件清理失败: {}", tempFile, e);
+            }
+        }
     }
 }
