@@ -231,6 +231,7 @@ smart-monitor/
 ├── pom.xml                                        # Maven 配置
 └── README.md                                      # 项目说明
 ```
+模型链接: https://pan.quark.cn/s/87288a4c5a4a
 
 ---
 
