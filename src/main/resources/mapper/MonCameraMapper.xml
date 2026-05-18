@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartmonitor.mapper.MonCameraMapper">
+
+    <!-- 摄像头结果映射（带分组名称） -->
+    <resultMap id="cameraWithGroupMap" type="com.smartmonitor.entity.MonCamera">
+        <id column="id" property="id"/>
+        <result column="camera_name" property="cameraName"/>
+        <result column="camera_code" property="cameraCode"/>
+        <result column="group_id" property="groupId"/>
+        <result column="camera_type" property="cameraType"/>
+        <result column="url" property="url"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="brand" property="brand"/>
+        <result column="model" property="model"/>
+        <result column="resolution" property="resolution"/>
+        <result column="fps" property="fps"/>
+        <result column="location" property="location"/>
+        <result column="longitude" property="longitude"/>
+        <result column="latitude" property="latitude"/>
+        <result column="status" property="status"/>
+        <result column="recording" property="recording"/>
+        <result column="enabled" property="enabled"/>
+        <result column="snapshot_url" property="snapshotUrl"/>
+        <result column="last_online_at" property="lastOnlineAt"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="extra_config" property="extraConfig"/>
+        <result column="remark" property="remark"/>
+        <result column="deleted" property="deleted"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="group_name" property="groupName"/>
+    </resultMap>
+    <!-- 分页查询摄像头 -->
+    <select id="selectCameraPage" resultMap="cameraWithGroupMap">
+        SELECT c.*,
+               g.group_name
+        FROM mon_camera c
+                 LEFT JOIN mon_camera_group g ON c.group_id = g.id
+        WHERE c.deleted = 0
+        <if test="keyword != null and keyword != ''">
+            AND (c.camera_name LIKE '%' || #{keyword} || '%'
+                OR c.camera_code LIKE '%' || #{keyword} || '%'
+                OR c.location LIKE '%' || #{keyword} || '%')
+        </if>
+        <if test="groupId != null">
+            AND c.group_id = #{groupId}
+        </if>
+        <if test="status != null">
+            AND c.status = #{status}
+        </if>
+        <if test="cameraType != null">
+            AND c.camera_type = #{cameraType}
+        </if>
+        ORDER BY c.sort_order ASC, c.created_at DESC
+    </select>
+    <!-- 查询所有启用的摄像头 -->
+    <select id="selectEnabledCameras" resultMap="cameraWithGroupMap">
+        SELECT c.*,
+               g.group_name
+        FROM mon_camera c
+                 LEFT JOIN mon_camera_group g ON c.group_id = g.id
+        WHERE c.deleted = 0
+          AND c.enabled = 1
+        ORDER BY c.sort_order ASC, c.created_at DESC
+    </select>
+    <!-- 按分组统计摄像头数量 -->
+    <select id="selectCameraCountByGroup" resultType="com.smartmonitor.entity.MonCamera">
+        SELECT group_id AS groupId,
+               COUNT(*) AS sortOrder
+        FROM mon_camera
+        WHERE deleted = 0
+        GROUP BY group_id
+    </select>
+</mapper>

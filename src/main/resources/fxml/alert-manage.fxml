@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartmonitor.controller.AlertManageController"
+      spacing="0" styleClass="page-container">
+
+    <!-- 页头 -->
+    <HBox alignment="CENTER_LEFT" styleClass="page-header">
+        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+        <Label text="🔔  告警管理" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <!-- 统计信息 -->
+        <HBox spacing="20" alignment="CENTER_RIGHT">
+            <VBox alignment="CENTER" spacing="2">
+                <Label fx:id="unhandledCount" text="0" styleClass="stat-number-danger"/>
+                <Label text="未处理" styleClass="stat-label-small"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="2">
+                <Label fx:id="todayCount" text="0" styleClass="stat-number-warning"/>
+                <Label text="今日告警" styleClass="stat-label-small"/>
+            </VBox>
+            <VBox alignment="CENTER" spacing="2">
+                <Label fx:id="criticalCount" text="0" styleClass="stat-number-critical"/>
+                <Label text="紧急未处理" styleClass="stat-label-small"/>
+            </VBox>
+        </HBox>
+    </HBox>
+    <!-- 筛选工具栏 -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="page-toolbar">
+        <padding><Insets top="8" right="20" bottom="8" left="20"/></padding>
+        <Label text="摄像头:" styleClass="label-cyan"/>
+        <ComboBox fx:id="cameraFilter" styleClass="combo-dark" prefHeight="32" prefWidth="160"/>
+
+        <Label text="类型:" styleClass="label-cyan"/>
+        <ComboBox fx:id="typeFilter" styleClass="combo-dark" prefHeight="32" prefWidth="120"/>
+
+        <Label text="级别:" styleClass="label-cyan"/>
+        <ComboBox fx:id="levelFilter" styleClass="combo-dark" prefHeight="32" prefWidth="100"/>
+
+        <Label text="状态:" styleClass="label-cyan"/>
+        <ComboBox fx:id="statusFilter" styleClass="combo-dark" prefHeight="32" prefWidth="100"/>
+
+        <Label text="时间:" styleClass="label-cyan"/>
+        <DatePicker fx:id="startDate" styleClass="combo-dark" prefHeight="32" prefWidth="130"/>
+        <Label text="~" styleClass="label-white"/>
+        <DatePicker fx:id="endDate" styleClass="combo-dark" prefHeight="32" prefWidth="130"/>
+
+        <Button text="🔍" onAction="#onSearch" styleClass="btn-primary" prefHeight="32"/>
+        <Button text="重置" onAction="#onReset" styleClass="btn-default" prefHeight="32"/>
+    </HBox>
+    <!-- 操作栏 -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="page-toolbar">
+        <padding><Insets top="5" right="20" bottom="8" left="20"/></padding>
+        <Button text="✅ 批量确认" onAction="#onBatchConfirm"
+                styleClass="btn-success" prefHeight="30"/>
+        <Button text="🚫 批量忽略" onAction="#onBatchIgnore"
+                styleClass="btn-default" prefHeight="30"/>
+        <Button text="🧹 清理旧记录" onAction="#onCleanOld"
+                styleClass="btn-default" prefHeight="30"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄 刷新" onAction="#onRefresh"
+                styleClass="btn-primary" prefHeight="30"/>
+    </HBox>
+    <Separator/>
+
+    <!-- 告警表格 -->
+    <TableView fx:id="alertTable" VBox.vgrow="ALWAYS" styleClass="table-dark">
+        <placeholder>
+            <Label text="暂无告警记录 ✅" style="-fx-text-fill:#00ff88;"/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colSelect" text="" prefWidth="35" sortable="false"/>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTime" text="时间" prefWidth="155"/>
+            <TableColumn fx:id="colCamera" text="摄像头" prefWidth="130"/>
+            <TableColumn fx:id="colType" text="类型" prefWidth="85"/>
+            <TableColumn fx:id="colLevel" text="级别" prefWidth="70"/>
+            <TableColumn fx:id="colScore" text="评分" prefWidth="55"/>
+            <TableColumn fx:id="colTitle" text="标题" prefWidth="180"/>
+            <TableColumn fx:id="colStatus" text="状态" prefWidth="80"/>
+            <TableColumn fx:id="colHandler" text="处理人" prefWidth="80"/>
+            <TableColumn fx:id="colHandleTime" text="处理时间" prefWidth="155"/>
+            <TableColumn fx:id="colActions" text="操作" prefWidth="200" sortable="false"/>
+        </columns>
+    </TableView>
+    <!-- 分页 -->
+    <HBox alignment="CENTER" spacing="15" styleClass="page-pagination">
+        <padding><Insets top="8" right="20" bottom="8" left="20"/></padding>
+        <Button fx:id="prevBtn" text="◀" onAction="#onPrevPage"
+                styleClass="btn-default" prefHeight="28"/>
+        <Label fx:id="pageLabel" text="1 / 1" styleClass="label-white"/>
+        <Button fx:id="nextBtn" text="▶" onAction="#onNextPage"
+                styleClass="btn-default" prefHeight="28"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalLabel" text="共 0 条" styleClass="label-gray"/>
+        <ComboBox fx:id="pageSizeBox" styleClass="combo-dark" prefWidth="75"/>
+    </HBox>
+</VBox>

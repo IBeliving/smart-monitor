@@ -1,0 +1,68 @@
+# =============================================================================
+# SmartMonitor - 生产部署 Docker Compose
+# =============================================================================
+# 使用方法：
+#   docker compose up -d                            # 后台启动
+#   docker compose logs -f                          # 查看日志
+#   docker compose down                             # 停止并删除容器
+#
+# SSH 连接（Trae/Cursor 远程开发）：
+#   ssh root@localhost -p 10022
+#   密码: root
+#
+# VNC 连接（桌面 GUI）：
+#   打开 VNC 客户端连接 <主机IP>:5900
+# =============================================================================
+
+services:
+  smartmonitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: smartmonitor:latest
+    container_name: smartmonitor
+    restart: unless-stopped
+
+    environment:
+      # SSH（root 密码已在 Dockerfile 中固定为 root）
+      # VNC 开关与端口
+      VNC_ENABLE: "true"
+      VNC_PORT: "5900"
+      # 虚拟显示分辨率
+      SCREEN_RESOLUTION: "1440x900x24"
+      # 时区
+      TZ: "Asia/Shanghai"
+
+    ports:
+      # SSH（宿主机 10022 → 容器 22，避免与宿主机 SSH 冲突）
+      - "10022:22"
+      # VNC 远程桌面
+      - "5900:5900"
+
+    volumes:
+      # 数据持久化（数据库、录像、截图、日志）
+      - smartmonitor-data:/app/data
+
+    deploy:
+      resources:
+        limits:
+          memory: 4g
+        reservations:
+          memory: 2g
+
+    healthcheck:
+      test: ["CMD-SHELL", "ps aux | grep -q '[S]martMonitorApplication' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+volumes:
+  smartmonitor-data:
+    name: smartmonitor-data

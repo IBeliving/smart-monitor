@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartmonitor.mapper.SysOperationLogMapper">
+
+    <!-- 分页查询日志 -->
+    <select id="selectLogPage" resultType="com.smartmonitor.entity.SysOperationLog">
+        SELECT *
+        FROM sys_operation_log
+        WHERE 1 = 1
+        <if test="logType != null and logType != ''">
+            AND log_type = #{logType}
+        </if>
+        <if test="username != null and username != ''">
+            AND username LIKE '%' || #{username} || '%'
+        </if>
+        <if test="startTime != null and startTime != ''">
+            AND created_at &gt;= #{startTime}
+        </if>
+        <if test="endTime != null and endTime != ''">
+            AND created_at &lt;= #{endTime}
+        </if>
+        ORDER BY created_at DESC
+    </select>
+    <!-- 清理旧日志 -->
+    <delete id="deleteOldLogs">
+        DELETE
+        FROM sys_operation_log
+        WHERE created_at &lt; #{beforeDate}
+    </delete>
+</mapper>

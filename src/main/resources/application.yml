@@ -1,0 +1,100 @@
+# ===================================================================
+# SmartMonitor - 智能视频监控客户端配置
+# ===================================================================
+
+spring:
+  application:
+    name: SmartMonitor
+
+  # ---------- 数据源(SQLite) ----------
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:${app.data-dir}/smartmonitor.db
+    # SQLite 不需要用户名密码
+    username:
+    password:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      # SQLite 单写多读，需要串行写入
+      max-lifetime: 1800000
+
+  # ---------- 关闭Web(纯桌面应用) ----------
+  main:
+    web-application-type: none
+    banner-mode: console
+
+# ---------- MyBatis-Plus ----------
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  type-aliases-package: com.smartmonitor.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+    banner: false
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+# ---------- 日志 ----------
+logging:
+  level:
+    root: INFO
+    com.smartmonitor: DEBUG
+    com.baomidou.mybatisplus: WARN
+  file:
+    name: ${app.data-dir}/logs/smartmonitor.log
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 30
+
+# ===================================================================
+# 应用自定义配置
+# ===================================================================
+app:
+  # 数据根目录（数据库、录像、截图、日志都在此目录下）
+  data-dir: ./data
+  # 窗口配置
+  window:
+    title: SmartMonitor - 智能视频监控系统
+    width: 1440
+    height: 900
+    min-width: 1200
+    min-height: 700
+    maximized: false
+  # 视频流默认参数
+  video:
+    default-width: 1280
+    default-height: 720
+    default-fps: 25
+    reconnect-interval: 5000
+    max-reconnect-times: 10
+    buffer-size: 1048576
+  # 录像配置
+  recording:
+    save-dir: ${app.data-dir}/recordings
+    format: mp4
+    segment-duration: 3600
+    auto-clean-days: 30
+  # 截图配置
+  snapshot:
+    save-dir: ${app.data-dir}/snapshots
+    format: jpg
+    quality: 90
+  # 告警配置
+  alert:
+    enabled: true
+    sound-enabled: true
+    popup-enabled: true
+    default-threshold: 60
+  # 线程池
+  thread-pool:
+    core-size: 8
+    max-size: 32
+    queue-capacity: 100
+    keep-alive: 60

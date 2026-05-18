@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartmonitor.controller.SettingsController"
+      spacing="0" styleClass="page-container">
+
+    <!-- 页头 -->
+    <HBox alignment="CENTER_LEFT" styleClass="page-header">
+        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+        <Label text="⚙️  系统设置" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="💾  保存配置" onAction="#onSave" styleClass="btn-primary" prefHeight="34"/>
+        <Button text="🔄  刷新" onAction="#onRefresh" styleClass="btn-default" prefHeight="34"/>
+    </HBox>
+    <Separator/>
+
+    <!-- 标签页 -->
+    <TabPane fx:id="settingsTabPane" VBox.vgrow="ALWAYS" styleClass="tab-pane-dark">
+        <!-- 视频设置 -->
+        <Tab text="视频设置">
+            <VBox spacing="15" styleClass="tab-content">
+                <VBox spacing="8">
+                    <Label text="视频流设置" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="默认帧率:" styleClass="label-cyan" prefWidth="100"/>
+                        <TextField fx:id="fpsField" styleClass="text-field-dark" prefWidth="100"/>
+                        <Label text="帧/秒" styleClass="label-gray"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="默认分辨率:" styleClass="label-cyan" prefWidth="100"/>
+                        <ComboBox fx:id="resolutionBox" styleClass="combo-dark" prefWidth="150"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="视频缓存大小:" styleClass="label-cyan" prefWidth="100"/>
+                        <TextField fx:id="cacheSizeField" styleClass="text-field-dark" prefWidth="100"/>
+                        <Label text="MB" styleClass="label-gray"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="显示设置" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="默认布局:" styleClass="label-cyan" prefWidth="100"/>
+                        <ComboBox fx:id="defaultLayoutBox" styleClass="combo-dark" prefWidth="150"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="显示摄像头名称:" styleClass="label-cyan" prefWidth="100"/>
+                        <CheckBox fx:id="showCameraNameCheck" styleClass="check-box-dark"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="显示时间戳:" styleClass="label-cyan" prefWidth="100"/>
+                        <CheckBox fx:id="showTimestampCheck" styleClass="check-box-dark"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- 告警设置 -->
+        <Tab text="告警设置">
+            <VBox spacing="15" styleClass="tab-content">
+                <VBox spacing="8">
+                    <Label text="告警触发设置" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="移动检测灵敏度:" styleClass="label-cyan" prefWidth="150"/>
+                        <Slider fx:id="motionSensitivitySlider" styleClass="slider-dark" prefWidth="200"/>
+                        <Label fx:id="motionSensitivityLabel" text="50%" styleClass="label-gray" prefWidth="50"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="信号丢失超时:" styleClass="label-cyan" prefWidth="150"/>
+                        <TextField fx:id="signalTimeoutField" styleClass="text-field-dark" prefWidth="100"/>
+                        <Label text="秒" styleClass="label-gray"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="告警通知" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="启用声音提醒:" styleClass="label-cyan" prefWidth="150"/>
+                        <CheckBox fx:id="soundAlertCheck" styleClass="check-box-dark"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="启用弹窗提醒:" styleClass="label-cyan" prefWidth="150"/>
+                        <CheckBox fx:id="popupAlertCheck" styleClass="check-box-dark"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- 存储设置 -->
+        <Tab text="存储设置">
+            <VBox spacing="15" styleClass="tab-content">
+                <VBox spacing="8">
+                    <Label text="录像存储" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="录像保存路径:" styleClass="label-cyan" prefWidth="120"/>
+                        <TextField fx:id="recordingPathField" styleClass="text-field-dark" prefWidth="300"/>
+                        <Button text="浏览..." onAction="#onBrowseRecordingPath" styleClass="btn-default"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="录像保留天数:" styleClass="label-cyan" prefWidth="120"/>
+                        <TextField fx:id="recordingDaysField" styleClass="text-field-dark" prefWidth="100"/>
+                        <Label text="天" styleClass="label-gray"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="最大存储容量:" styleClass="label-cyan" prefWidth="120"/>
+                        <TextField fx:id="maxStorageField" styleClass="text-field-dark" prefWidth="100"/>
+                        <Label text="GB" styleClass="label-gray"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="截图存储" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="截图保存路径:" styleClass="label-cyan" prefWidth="120"/>
+                        <TextField fx:id="snapshotPathField" styleClass="text-field-dark" prefWidth="300"/>
+                        <Button text="浏览..." onAction="#onBrowseSnapshotPath" styleClass="btn-default"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- 水印设置 -->
+        <Tab text="💧 水印设置">
+            <VBox spacing="15" styleClass="tab-content">
+                <!-- 水印开关 -->
+                <HBox spacing="15" alignment="CENTER_LEFT" styleClass="watermark-header">
+                    <Label text="启用水印:" styleClass="label-cyan" prefWidth="100"/>
+                    <CheckBox fx:id="watermarkEnabledCheck" styleClass="check-box-dark"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="👁️  预览效果" fx:id="previewWatermarkButton"
+                            onAction="#onPreviewWatermark" styleClass="btn-primary" prefHeight="30"/>
+                    <Button text="🔄  恢复默认" onAction="#onResetWatermark"
+                            styleClass="btn-default" prefHeight="30"/>
+                </HBox>
+                <Separator/>
+
+                <!-- 水印设置区域 -->
+                <VBox fx:id="watermarkSettingsBox" spacing="15">
+                    <!-- 水印文本 -->
+                    <VBox spacing="8">
+                        <Label text="水印文本" styleClass="section-title"/>
+                        <HBox spacing="10" alignment="TOP_LEFT">
+                            <Label text="水印内容:" styleClass="label-cyan" prefWidth="100"/>
+                            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                <TextArea fx:id="watermarkTextField"
+                                          styleClass="text-area-dark"
+                                          prefHeight="80"
+                                          wrapText="true"
+                                          promptText="输入水印文本，支持多行（按回车换行）"/>
+                                <Label text="提示：每行文本将独立显示，支持中英文混合"
+                                       styleClass="label-gray"
+                                       style="-fx-font-size: 11px;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                    <!-- 外观设置 -->
+                    <VBox spacing="8">
+                        <Label text="外观设置" styleClass="section-title"/>
+
+                        <!-- 字体颜色 -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="字体颜色:" styleClass="label-cyan" prefWidth="100"/>
+                            <ColorPicker fx:id="watermarkColorPicker" styleClass="color-picker-dark" prefWidth="150"/>
+                        </HBox>
+                        <!-- 字体大小 -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="字体大小:" styleClass="label-cyan" prefWidth="100"/>
+                            <Slider fx:id="watermarkFontSizeSlider" styleClass="slider-dark" prefWidth="250"/>
+                            <Label fx:id="watermarkFontSizeLabel" text="20px" styleClass="label-gray" prefWidth="60"/>
+                        </HBox>
+                        <!-- 透明度 -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="透明度:" styleClass="label-cyan" prefWidth="100"/>
+                            <Slider fx:id="watermarkOpacitySlider" styleClass="slider-dark" prefWidth="250"/>
+                            <Label fx:id="watermarkOpacityLabel" text="15%" styleClass="label-gray" prefWidth="60"/>
+                        </HBox>
+                    </VBox>
+                    <!-- 位置和布局 -->
+                    <VBox spacing="8">
+                        <Label text="位置和布局" styleClass="section-title"/>
+
+                        <!-- 旋转角度 -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="旋转角度:" styleClass="label-cyan" prefWidth="100"/>
+                            <Slider fx:id="watermarkRotationSlider" styleClass="slider-dark" prefWidth="250"/>
+                            <Label fx:id="watermarkRotationLabel" text="-30°" styleClass="label-gray" prefWidth="60"/>
+                        </HBox>
+                        <!-- 显示位置 -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="显示位置:" styleClass="label-cyan" prefWidth="100"/>
+                            <ComboBox fx:id="watermarkPositionBox" styleClass="combo-dark" prefWidth="150"/>
+                        </HBox>
+                        <!-- 平铺密度 -->
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="平铺密度:" styleClass="label-cyan" prefWidth="100"/>
+                            <Slider fx:id="watermarkDensitySlider" styleClass="slider-dark" prefWidth="250"
+                                    showTickLabels="false" showTickMarks="true"/>
+                            <Label fx:id="watermarkDensityLabel" text="适中" styleClass="label-gray" prefWidth="60"/>
+                        </HBox>
+                    </VBox>
+                    <!-- 使用说明 -->
+                    <VBox spacing="5" styleClass="info-box">
+                        <Label text="💡 使用说明" styleClass="label-cyan" style="-fx-font-weight: bold;"/>
+                        <Label text="• 水印会实时显示在所有视频画面上，支持录像和截图" styleClass="label-gray"/>
+                        <Label text="• 倾斜角度建议设置在 -45° 到 -15° 之间，效果最佳" styleClass="label-gray"/>
+                        <Label text="• 透明度建议设置在 10%-30% 之间，既不影响观看又能防止盗用" styleClass="label-gray"/>
+                        <Label text="• 多行文本将自动间隔排列，形成倾斜文字效果" styleClass="label-gray"/>
+                        <Label text="• 全屏平铺模式下，密度越高水印越密集" styleClass="label-gray"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- 系统设置 -->
+        <Tab text="系统设置">
+            <VBox spacing="15" styleClass="tab-content">
+                <VBox spacing="8">
+                    <Label text="基本设置" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="系统语言:" styleClass="label-cyan" prefWidth="100"/>
+                        <ComboBox fx:id="languageBox" styleClass="combo-dark" prefWidth="150"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="启动时自动登录:" styleClass="label-cyan" prefWidth="100"/>
+                        <CheckBox fx:id="autoLoginCheck" styleClass="check-box-dark"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="最小化到托盘:" styleClass="label-cyan" prefWidth="100"/>
+                        <CheckBox fx:id="minimizeToTrayCheck" styleClass="check-box-dark"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="日志设置" styleClass="section-title"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="日志级别:" styleClass="label-cyan" prefWidth="100"/>
+                        <ComboBox fx:id="logLevelBox" styleClass="combo-dark" prefWidth="150"/>
+                    </HBox>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="日志保留天数:" styleClass="label-cyan" prefWidth="100"/>
+                        <TextField fx:id="logDaysField" styleClass="text-field-dark" prefWidth="100"/>
+                        <Label text="天" styleClass="label-gray"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

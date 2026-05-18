@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartmonitor.controller.LiveMonitorController"
+      spacing="0" styleClass="page-container">
+
+    <!-- 页头 -->
+    <HBox alignment="CENTER_LEFT" styleClass="page-header">
+        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+        <Label text="📹  实时监控" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="streamStatusLabel" text="在线: 0/0" styleClass="label-gray"/>
+    </HBox>
+    <!-- 工具栏 -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-toolbar">
+        <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+        <ComboBox fx:id="cameraSelectBox" styleClass="combo-dark" prefWidth="200" prefHeight="34"/>
+        <Button text="➕ 添加到监控" onAction="#onAddCamera" styleClass="btn-primary" prefHeight="34"/>
+        <Button text="🗑 清空" onAction="#onClearAll" styleClass="btn-danger" prefHeight="34"/>
+
+        <Separator orientation="VERTICAL"/>
+
+        <Button text="1x1" onAction="#onLayout1x1" styleClass="btn-default" prefWidth="60" prefHeight="34"/>
+        <Button text="2x2" onAction="#onLayout2x2" styleClass="btn-default" prefWidth="60" prefHeight="34"/>
+        <Button text="3x3" onAction="#onLayout3x3" styleClass="btn-default" prefWidth="60" prefHeight="34"/>
+        <Button text="4x4" onAction="#onLayout4x4" styleClass="btn-default" prefWidth="60" prefHeight="34"/>
+
+<!--        <Region HBox.hgrow="ALWAYS"/>-->
+
+        <Button fx:id="startAllBtn" text="▶ 开始所有" onAction="#onStartAll" styleClass="btn-success" prefHeight="34"/>
+        <Button fx:id="stopAllBtn" text="⏹ 停止所有" onAction="#onStopAll" styleClass="btn-danger" prefHeight="34"/>
+        <Button text="🔄 刷新" onAction="#onRefresh" styleClass="btn-primary" prefHeight="34"/>
+    </HBox>
+    <Separator/>
+
+    <!-- 视频显示区域 -->
+<!--    <com.smartmonitor.component.VideoGrid fx:id="videoGrid"-->
+<!--                                          styleClass="video-container"-->
+<!--                                          VBox.vgrow="ALWAYS"/>-->
+
+    <!-- 视频显示区域 -->
+    <StackPane fx:id="videoContainer" styleClass="video-container">
+        <com.smartmonitor.component.VideoGrid fx:id="videoGrid"/>
+    </StackPane>
+</VBox>

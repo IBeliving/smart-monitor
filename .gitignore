@@ -1,0 +1,4 @@
+/.idea/
+/target/
+/src/main/resources/models/face_feature.onnx
+/src/main/resources/models/yolov8n-face-lindevs.onnx

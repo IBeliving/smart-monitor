@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartmonitor.controller.CameraManageController"
+      spacing="0" styleClass="page-container" >
+
+    <!-- 页头 -->
+    <HBox alignment="CENTER_LEFT" styleClass="page-header">
+        <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+        <Label text="📷  摄像头管理" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statsLabel" text="共 0 个摄像头" styleClass="label-gray"/>
+    </HBox>
+    <!-- 工具栏 -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="page-toolbar">
+        <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+        <TextField fx:id="searchField" promptText="搜索名称/编码/位置..."
+                   styleClass="text-field-dark" prefWidth="240" prefHeight="34"/>
+        <Button text="🔍 搜索" onAction="#onSearch" styleClass="btn-primary" prefHeight="34"/>
+
+        <ComboBox fx:id="typeFilter" styleClass="combo-dark" prefHeight="34" prefWidth="130"/>
+        <ComboBox fx:id="statusFilter" styleClass="combo-dark" prefHeight="34" prefWidth="120"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="➕ 添加摄像头" onAction="#onAddCamera"
+                styleClass="btn-success" prefHeight="34"/>
+        <Button text="🔄 刷新" onAction="#onRefresh"
+                styleClass="btn-primary" prefHeight="34"/>
+    </HBox>
+    <Separator/>
+
+    <!-- 表格 -->
+    <TableView fx:id="cameraTable" VBox.vgrow="ALWAYS" styleClass="table-dark">
+        <placeholder>
+            <Label text="暂无摄像头，请点击上方'添加摄像头'按钮"
+                   style="-fx-text-fill: #556677;"/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colName" text="名称" prefWidth="150"/>
+            <TableColumn fx:id="colCode" text="编码" prefWidth="140"/>
+            <TableColumn fx:id="colType" text="类型" prefWidth="90"/>
+            <TableColumn fx:id="colUrl" text="地址" prefWidth="250"/>
+            <TableColumn fx:id="colResolution" text="分辨率" prefWidth="90"/>
+            <TableColumn fx:id="colStatus" text="状态" prefWidth="80"/>
+            <TableColumn fx:id="colGroup" text="分组" prefWidth="100"/>
+            <TableColumn fx:id="colLocation" text="位置" prefWidth="120"/>
+            <TableColumn fx:id="colActions" text="操作" prefWidth="250" sortable="false"/>
+        </columns>
+    </TableView>
+    <!-- 分页 -->
+    <HBox alignment="CENTER" spacing="15" styleClass="page-pagination">
+        <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+        <Button fx:id="prevBtn" text="◀ 上一页" onAction="#onPrevPage"
+                styleClass="btn-default" prefHeight="30"/>
+        <Label fx:id="pageLabel" text="第 1 页 / 共 1 页" styleClass="label-white"/>
+        <Button fx:id="nextBtn" text="下一页 ▶" onAction="#onNextPage"
+                styleClass="btn-default" prefHeight="30"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="pageSizeBox" styleClass="combo-dark" prefWidth="80"/>
+    </HBox>
+</VBox>

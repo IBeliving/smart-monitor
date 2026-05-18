@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.smartmonitor.mapper.SysUserMapper">
+
+    <!-- 用户结果映射（带角色） -->
+    <resultMap id="userWithRoleMap" type="com.smartmonitor.entity.SysUser">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar" property="avatar"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="status" property="status"/>
+        <result column="last_login_at" property="lastLoginAt"/>
+        <result column="last_login_ip" property="lastLoginIp"/>
+        <result column="login_count" property="loginCount"/>
+        <result column="remark" property="remark"/>
+        <result column="deleted" property="deleted"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="role_code" property="roleCode"/>
+        <result column="role_name" property="roleName"/>
+    </resultMap>
+    <!-- 根据ID查询用户(带角色) -->
+    <select id="selectUserWithRole" resultMap="userWithRoleMap">
+        SELECT u.*,
+               r.role_code,
+               r.role_name
+        FROM sys_user u
+                 LEFT JOIN sys_user_role ur ON u.id = ur.user_id
+                 LEFT JOIN sys_role r ON ur.role_id = r.id
+        WHERE u.id = #{userId}
+          AND u.deleted = 0
+    </select>
+    <!-- 根据用户名查询(带角色) -->
+    <select id="selectByUsernameWithRole" resultMap="userWithRoleMap">
+        SELECT u.*,
+               r.role_code,
+               r.role_name
+        FROM sys_user u
+                 LEFT JOIN sys_user_role ur ON u.id = ur.user_id
+                 LEFT JOIN sys_role r ON ur.role_id = r.id
+        WHERE u.username = #{username}
+          AND u.deleted = 0
+    </select>
+    <!-- 分页查询用户列表 -->
+    <select id="selectUserPage" resultMap="userWithRoleMap">
+        SELECT u.*,
+               r.role_code,
+               r.role_name
+        FROM sys_user u
+                 LEFT JOIN sys_user_role ur ON u.id = ur.user_id
+                 LEFT JOIN sys_role r ON ur.role_id = r.id
+        WHERE u.deleted = 0
+        <if test="keyword != null and keyword != ''">
+            AND (u.username LIKE '%' || #{keyword} || '%'
+                OR u.nickname LIKE '%' || #{keyword} || '%'
+                OR u.phone LIKE '%' || #{keyword} || '%')
+        </if>
+        <if test="status != null">
+            AND u.status = #{status}
+        </if>
+        ORDER BY u.created_at DESC
+    </select>
+</mapper>

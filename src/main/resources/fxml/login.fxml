@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane styleClass="login-root" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.smartmonitor.controller.LoginController">
+
+    <!-- 背景层 -->
+    <Pane styleClass="login-bg" />
+
+    <!-- 登录卡片 -->
+    <VBox alignment="CENTER" maxHeight="520" maxWidth="420" spacing="0" styleClass="login-card">
+
+        <!-- 标题区 -->
+        <VBox alignment="CENTER" spacing="8" styleClass="login-header">
+            <padding>
+                <Insets bottom="20" left="40" right="40" top="35" />
+            </padding>
+         <ImageView fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../images/logo.png" />
+            </image>
+         </ImageView>
+            <Label styleClass="login-title" text="SmartMonitor" />
+            <Label styleClass="login-subtitle" text="智能视频监控系统" />
+        </VBox>
+        <!-- 分隔线 -->
+        <Separator styleClass="login-separator" />
+
+        <!-- 表单区 -->
+        <VBox alignment="CENTER" spacing="18">
+            <padding>
+                <Insets bottom="10" left="45" right="45" top="25" />
+            </padding>
+            <!-- 用户名 -->
+            <VBox spacing="6">
+                <Label styleClass="login-field-label" text="👤  用户名" />
+                <TextField fx:id="usernameField" prefHeight="40" promptText="请输入用户名" styleClass="login-input" />
+            </VBox>
+            <!-- 密码 -->
+            <VBox spacing="6">
+                <Label styleClass="login-field-label" text="🔒  密码" />
+                <PasswordField fx:id="passwordField" prefHeight="40" promptText="请输入密码" styleClass="login-input" />
+            </VBox>
+            <!-- 记住密码 -->
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <CheckBox fx:id="rememberCheckBox" styleClass="login-checkbox" text="记住密码" />
+            </HBox>
+        </VBox>
+        <!-- 按钮区 -->
+        <VBox alignment="CENTER" spacing="12">
+            <padding>
+                <Insets bottom="10" left="45" right="45" top="15" />
+            </padding>
+            <Button fx:id="loginButton" defaultButton="true" onAction="#onLogin" prefHeight="42" prefWidth="330" styleClass="login-btn" text="登  录" />
+        </VBox>
+        <!-- 错误提示 -->
+        <HBox alignment="CENTER">
+            <padding>
+                <Insets bottom="5" left="45" right="45" top="5" />
+            </padding>
+            <Label fx:id="errorLabel" styleClass="login-error" text="" wrapText="true" />
+        </HBox>
+        <!-- 底部版本信息 -->
+        <VBox alignment="CENTER" spacing="3">
+            <padding>
+                <Insets bottom="20" left="0" right="0" top="10" />
+            </padding>
+            <Label styleClass="login-version" text="v1.0.0 · 默认账号 admin / admin123" />
+        </VBox>
+    </VBox>
+</StackPane>

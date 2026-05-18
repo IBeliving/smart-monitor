@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartmonitor.controller.HomeController"
+      spacing="0" styleClass="page-container">
+
+    <!-- 页面标题 -->
+    <HBox alignment="CENTER_LEFT" styleClass="page-header">
+        <padding>
+            <Insets top="15" right="20" bottom="15" left="20"/>
+        </padding>
+        <Label text="🏠  系统概览" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="welcomeLabel" text="欢迎回来"
+               styleClass="label-gray"/>
+    </HBox>
+    <!-- 内容区域（可滚动） -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                styleClass="scroll-pane-dark">
+        <VBox spacing="20">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <!-- 统计卡片行 -->
+            <HBox fx:id="statCardsRow" spacing="15">
+                <!-- 卡片由代码动态生成 -->
+            </HBox>
+            <!-- 第二行 -->
+            <HBox spacing="15" HBox.hgrow="ALWAYS">
+
+                <!-- 左侧：快捷操作 -->
+                <VBox styleClass="dashboard-card" spacing="12"
+                      HBox.hgrow="ALWAYS" prefWidth="400">
+                    <Label text=" ⚡ 快捷操作" styleClass="card-title"/>
+                    <Separator styleClass="card-separator"/>
+
+                    <HBox fx:id="quickActionRow" spacing="12" alignment="CENTER"
+                          VBox.vgrow="ALWAYS">
+                        <padding>
+                            <Insets top="10" bottom="10"/>
+                        </padding>
+                    </HBox>
+                </VBox>
+                <!-- 右侧：系统信息 -->
+                <VBox styleClass="dashboard-card" spacing="10"
+                      prefWidth="380" minWidth="350">
+                    <Label text=" ⚙ 系统信息" styleClass="card-title"/>
+                    <Separator styleClass="card-separator"/>
+
+                    <GridPane fx:id="sysInfoGrid" hgap="15" vgap="8">
+                        <padding>
+                            <Insets top="5" right="10" bottom="5" left="5"/>
+                        </padding>
+                    </GridPane>
+                </VBox>
+            </HBox>
+            <!-- 第三行：最近告警 -->
+            <VBox styleClass="dashboard-card" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🔔 最近告警" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="查看全部 →" onAction="#onViewAllAlerts"
+                            styleClass="btn-link"/>
+                </HBox>
+                <Separator styleClass="card-separator"/>
+
+                <TableView fx:id="recentAlertTable" prefHeight="200"
+                           styleClass="table-dark">
+                    <placeholder>
+                        <Label text="暂无告警记录 ✅"
+                               style="-fx-text-fill: #00ff88;"/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="alertColTime" text="时间" prefWidth="160"/>
+                        <TableColumn fx:id="alertColCamera" text="摄像头" prefWidth="150"/>
+                        <TableColumn fx:id="alertColType" text="类型" prefWidth="100"/>
+                        <TableColumn fx:id="alertColLevel" text="级别" prefWidth="80"/>
+                        <TableColumn fx:id="alertColDesc" text="描述" prefWidth="300"/>
+                        <TableColumn fx:id="alertColStatus" text="状态" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>
